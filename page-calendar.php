@@ -137,26 +137,39 @@ $events = Timber::get_posts( array(
   'orderby' => $sortby,
   'order' => 'ASC',
   'meta_query' => array(
-    'relation' => 'OR',
     array(
       'key' => 'starting_date_new',
       'value' => $today,
       'compare' => '>='
-    ),
-    // multi-day events stay listed until they end
-    array(
-      array(
-        'key' => 'event_type',
-        'value' => 'Start/End'
-      ),
-      array(
-        'key' => 'ending_date_new',
-        'value' => $today,
-        'compare' => '>='
-      )
     )
   )
 ));
+
+// Multi-day events that have started but not yet ended. Keep this a separate
+// query: OR-ing it into the one above makes MySQL join postmeta several ways
+// and takes minutes on the live database.
+$ongoing_events = Timber::get_posts( array(
+  'post_type' => 'event',
+  'posts_per_page' => -1,
+  'meta_query' => array(
+    array(
+      'key' => 'event_type',
+      'value' => 'Start/End'
+    ),
+    array(
+      'key' => 'starting_date_new',
+      'value' => $today,
+      'compare' => '<'
+    ),
+    array(
+      'key' => 'ending_date_new',
+      'value' => $today,
+      'compare' => '>='
+    )
+  )
+));
+
+$events = array_merge($events, $ongoing_events);
 
 $all = null;
 
