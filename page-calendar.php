@@ -137,10 +137,23 @@ $events = Timber::get_posts( array(
   'orderby' => $sortby,
   'order' => 'ASC',
   'meta_query' => array(
+    'relation' => 'OR',
     array(
       'key' => 'starting_date_new',
       'value' => $today,
       'compare' => '>='
+    ),
+    // multi-day events stay listed until they end
+    array(
+      array(
+        'key' => 'event_type',
+        'value' => 'Start/End'
+      ),
+      array(
+        'key' => 'ending_date_new',
+        'value' => $today,
+        'compare' => '>='
+      )
     )
   )
 ));

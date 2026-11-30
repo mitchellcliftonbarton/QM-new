@@ -1,0 +1,23 @@
+{#
+  Event date line. Times are optional: a missing time is left out rather than
+  passed to |date, which turns an empty value into the current time.
+  Params: item (event post), tag (wrapping element), classes
+#}
+{%- set type = item.get_field('event_type') -%}
+{%- set start_date = item.get_field('starting_date_new') -%}
+{%- set start_time = item.get_field('starting_time_new') -%}
+{%- set end_date = item.get_field('ending_date_new') -%}
+{%- set end_time = item.get_field('ending_time_new') -%}
+
+{%- if type in ['Start/End', 'Full Day', 'Ongoing'] -%}
+  <{{ tag }} class="{{ classes }}">
+    {{- start_date|date('m.d.y') -}}
+    {%- if type == 'Start/End' -%}
+      {%- if start_time %}, {{ start_time|date('g:i a') }}{% endif -%}
+      {%- if end_date and end_date != start_date %} – {{ end_date|date('m.d.y') }}{% if end_time %}, {{ end_time|date('g:i a') }}{% endif -%}
+      {%- elseif end_time %} – {{ end_time|date('g:i a') }}{% endif -%}
+    {%- elseif type == 'Full Day' %}, Full Day
+    {%- else %} – Ongoing
+    {%- endif -%}
+  </{{ tag }}>
+{%- endif -%}

@@ -14,17 +14,7 @@
         >
           <h1 class="forma-h1 text-center">{{ post.title }}</h1>
 
-          {% if post.get_field('event_type') == 'Start/End' %}
-            {% if post.starting_date_new|date('m.d.y') == post.ending_date_new|date('m.d.y') %}
-              <h2 class="text-center forma-h1 mb-20">{{ post.get_field('starting_date_new')|date('m.d.y') }}, {{ post.get_field('starting_time_new')|date('g:i a') }} – {{ post.get_field('ending_time_new')|date('g:i a') }}</h2>
-            {% else %}
-              <h2 class="text-center forma-h1 mb-20">{{ post.get_field('starting_date_new')|date('m.d.y') }}, {{ post.get_field('starting_time_new')|date('g:i a') }}{% if post.get_field('ending_date_new') and post.get_field('ending_time_new') %} – {{ post.get_field('ending_date_new')|date('m.d.y') }}, {{ post.get_field('ending_time_new')|date('g:i a') }}{% endif %}</h2>
-            {% endif %}
-          {% elseif post.get_field('event_type') == 'Full Day' %}
-            <h2 class="text-center forma-h1 mb-20">{{ post.get_field('starting_date_new')|date('m.d.y') }}, Full Day</h2>
-          {% elseif post.get_field('event_type') == 'Ongoing' %}
-            <h2 class="text-center forma-h1 mb-20">{{ post.get_field('starting_date_new')|date('m.d.y') }} – Ongoing</h2>
-          {% endif %}
+          {% include 'partial/event-date.twig' with { item: post, tag: 'h2', classes: 'text-center forma-h1 mb-20' } %}
 
           {% if post.get_field('location') %}
             <h2 class="text-center forma-h2 mb-20">{{ post.get_field('location') }}</h2>

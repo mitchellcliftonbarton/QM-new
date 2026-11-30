@@ -108,17 +108,7 @@
                     {% endif %}
 
                     <h2 class="forma-body mt-4">{{ item.title }}</h2>
-                    {% if item.get_field('event_type') == 'Start/End' %}
-                      {% if item.starting_date_new|date('m.d.y') == item.ending_date_new|date('m.d.y') %}
-                        <p class="forma-body">{{ item.get_field('starting_date_new')|date('m.d.y') }}, {{ item.get_field('starting_time_new')|date('g:i a') }} – {{ item.get_field('ending_time_new')|date('g:i a') }}</p>
-                      {% else %}
-                        <p class="forma-body">{{ item.get_field('starting_date_new')|date('m.d.y') }}, {{ item.get_field('starting_time_new')|date('g:i a') }}{% if item.get_field('ending_date_new') and item.get_field('ending_time_new') %} – {{ item.get_field('ending_date_new')|date('m.d.y') }}, {{ item.get_field('ending_time_new')|date('g:i a') }}{% endif %}</p>
-                      {% endif %}
-                    {% elseif item.get_field('event_type') == 'Full Day' %}
-                      <p class="forma-body">{{ item.starting_date_new|date('m.d.y') }}, Full Day</p>
-                    {% elseif item.get_field('event_type') == 'Ongoing' %}
-                      <p class="forma-body">{{ item.starting_date_new|date('m.d.y') }} — Ongoing</p>
-                    {% endif %}
+                    {% include 'partial/event-date.twig' with { item: item, tag: 'p', classes: 'forma-body' } %}
                   </a>
                 </div>
               {% endfor %}
